@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kaveesha Divyanjalee · AI Engineer</title>
+    <meta
+      name="description"
+      content="Kaveesha Divyanjalee — AI Engineer building AI agents, RAG systems, LLM apps and machine learning products. Former AI Engineer Intern at SLT Digital Lab, BSc (Hons) IT Data Science at SLIIT."
+    />
+    <meta property="og:title" content="Kaveesha Divyanjalee · AI Engineer" />
+    <meta
+      property="og:description"
+      content="AI agents, RAG pipelines, LLM apps and ML systems that work in the real world."
+    />
+    <meta name="theme-color" content="#F6F7FB" />
+    <script>
+      // Set the theme before first paint so there is no light/dark flash.
+      try {
+        var t = localStorage.getItem('theme')
+        if (!t) t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'
+        document.documentElement.dataset.theme = t
+      } catch (e) {}
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,337 @@
+@import "tailwindcss";
+
+/* Dark mode follows the `data-theme` attribute on <html> (set by the theme toggle). */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* ------------------------------------------------------------------
+   Design tokens
+   paper   – page background
+   panel   – raised surfaces (cards)
+   ink     – text
+   cobalt  – primary signal colour (links, active states, the agent)
+   violet / cyan – used only inside gradients and glows
+   amber   – used only for numbers and metrics
+   ------------------------------------------------------------------ */
+:root {
+  --paper: #f6f7fb;
+  --panel: #ffffff;
+  --panel-2: #eef0f7;
+  --ink: #0e1120;
+  --graphite: #565d73;
+  --rule: #e2e5ef;
+  --cobalt: #4353ff;
+  --cobalt-soft: #e6e9ff;
+  --violet: #8b5cf6;
+  --cyan: #06b6d4;
+  --amber: #b45f00;
+  --amber-soft: #fdeed6;
+  --trace: #11152a;
+  --trace-ink: #d9def0;
+  --trace-dim: #8a93ad;
+  --glow: 0.35;
+  --grid: rgba(14, 17, 32, 0.06);
+  color-scheme: light;
+}
+
+[data-theme="dark"] {
+  --paper: #07080e;
+  --panel: #0f111b;
+  --panel-2: #161926;
+  --ink: #eceef7;
+  --graphite: #9ba1b7;
+  --rule: #222638;
+  --cobalt: #8b97ff;
+  --cobalt-soft: #1d2147;
+  --violet: #b794ff;
+  --cyan: #5fe1f5;
+  --amber: #f5b85c;
+  --amber-soft: #3a2e1a;
+  --trace: #0b0e1a;
+  --trace-ink: #d9def0;
+  --trace-dim: #7b84a0;
+  --glow: 0.55;
+  --grid: rgba(255, 255, 255, 0.045);
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-panel: var(--panel);
+  --color-panel-2: var(--panel-2);
+  --color-ink: var(--ink);
+  --color-graphite: var(--graphite);
+  --color-rule: var(--rule);
+  --color-cobalt: var(--cobalt);
+  --color-cobalt-soft: var(--cobalt-soft);
+  --color-violet: var(--violet);
+  --color-cyan: var(--cyan);
+  --color-amber: var(--amber);
+  --color-amber-soft: var(--amber-soft);
+  --color-trace: var(--trace);
+  --color-trace-ink: var(--trace-ink);
+  --color-trace-dim: var(--trace-dim);
+  --font-sans: "Bricolage Grotesque", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Instrument Serif", ui-serif, Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 6rem;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-variation-settings: "opsz" 14;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* ---------- Type ---------- */
+.display {
+  font-variation-settings: "opsz" 96, "wdth" 85;
+  letter-spacing: -0.04em;
+  line-height: 0.9;
+}
+
+.heading {
+  font-variation-settings: "opsz" 48, "wdth" 90;
+  letter-spacing: -0.025em;
+}
+
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+.gradient-text {
+  background: linear-gradient(100deg, var(--cobalt) 0%, var(--violet) 50%, var(--cyan) 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradient-pan 8s ease-in-out infinite alternate;
+}
+
+@keyframes gradient-pan {
+  to {
+    background-position: 100% center;
+  }
+}
+
+/* ---------- Surfaces ---------- */
+.glass {
+  background: color-mix(in oklab, var(--panel) 72%, transparent);
+  backdrop-filter: blur(16px) saturate(160%);
+  -webkit-backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid color-mix(in oklab, var(--rule) 85%, transparent);
+}
+
+/* Card with a soft light that follows the pointer (set via --mx / --my). */
+.spotlight {
+  position: relative;
+  isolation: isolate;
+}
+.spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(
+    420px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in oklab, var(--cobalt) 80%, transparent),
+    color-mix(in oklab, var(--violet) 40%, transparent) 35%,
+    transparent 65%
+  );
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 1;
+}
+.spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    600px circle at var(--mx, 50%) var(--my, 50%),
+    color-mix(in oklab, var(--cobalt) 9%, transparent),
+    transparent 45%
+  );
+  opacity: 0;
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: -1;
+}
+.spotlight:hover::before,
+.spotlight:hover::after {
+  opacity: 1;
+}
+
+/* Dotted grid used behind diagrams */
+.dot-grid {
+  background-image: radial-gradient(var(--grid) 1.2px, transparent 1.2px);
+  background-size: 14px 14px;
+}
+
+/* Primary button: gradient fill with a sweeping shine on hover */
+.btn-primary {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(120deg, var(--cobalt), var(--violet));
+  color: #fff;
+  box-shadow:
+    0 10px 30px -12px color-mix(in oklab, var(--cobalt) 70%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+[data-theme="dark"] .btn-primary {
+  color: #0a0c16;
+}
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.7s ease;
+}
+.btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow:
+    0 16px 40px -12px color-mix(in oklab, var(--cobalt) 80%, transparent),
+    inset 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+.btn-primary:hover::after {
+  transform: translateX(120%);
+}
+
+/* ---------- Background ---------- */
+.bg-grid-lines {
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, #000 30%, transparent 75%);
+}
+
+.aurora {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  opacity: var(--glow);
+  will-change: transform;
+}
+
+@keyframes float-a {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(6%, 8%) scale(1.1); }
+}
+@keyframes float-b {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(-8%, 4%) scale(0.95); }
+}
+
+.noise {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.5'/%3E%3C/svg%3E");
+  opacity: 0.035;
+  mix-blend-mode: overlay;
+}
+[data-theme="dark"] .noise {
+  opacity: 0.06;
+}
+
+/* ---------- Marquee ---------- */
+.marquee {
+  mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
+}
+.marquee-track {
+  /* intentionally keeps scrolling even when the OS asks for reduced motion */
+  animation: marquee 40s linear infinite;
+}
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Project diagrams ---------- */
+.diagram-node rect {
+  filter: drop-shadow(0 2px 6px rgba(20, 28, 70, 0.08));
+}
+[data-theme="dark"] .diagram-node rect {
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.45));
+}
+/* a bright dash that travels along highlighted edges */
+.diagram-flow {
+  stroke-dasharray: 6 60;
+  stroke-width: 2.4;
+  opacity: 0.9;
+  filter: drop-shadow(0 0 3px var(--cobalt));
+  animation: diagram-flow 2.2s linear infinite;
+}
+@keyframes diagram-flow {
+  from { stroke-dashoffset: 66; }
+  to { stroke-dashoffset: 0; }
+}
+
+/* ---------- Misc ---------- */
+:focus-visible {
+  outline: 2px solid var(--cobalt);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+::selection {
+  background: var(--cobalt);
+  color: #fff;
+}
+
+/* Blinking cursor for the agent trace */
+.caret::after {
+  content: "";
+  display: inline-block;
+  width: 0.55em;
+  height: 1.1em;
+  margin-left: 2px;
+  vertical-align: -0.2em;
+  background: var(--trace-ink);
+  animation: blink 1s steps(1) infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .caret::after,
+  .gradient-text,
+  .aurora,
+  .diagram-flow {
+    animation: none !important;
+  }
+  .btn-primary::after,
+  .diagram-flow {
+    display: none;
+  }
+}
