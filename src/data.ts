@@ -44,7 +44,7 @@ export const experience = [
 export type Category = 'LLMs & Agents' | 'Machine Learning' | 'Statistics'
 
 export type Project = {
-  id: 'rag' | 'churn' | 'fraud' | 'budget' | 'fifa'
+  id: 'jobagent' | 'rag' | 'churn' | 'fraud' | 'budget' | 'fifa'
   title: string
   kind: string
   category: Category
@@ -57,6 +57,29 @@ export type Project = {
 }
 
 export const projects: Project[] = [
+  {
+    id: 'jobagent',
+    title: 'Job Application Agent',
+    kind: 'AI agent with human approval',
+    category: 'LLMs & Agents',
+    summary:
+      'Paste a job advert and choose a CV. The agent scores the skill match, finds free courses for the gaps, writes a cover letter and fact-checks every claim against the CV. Nothing is saved until a person approves it.',
+    points: [
+      'LangGraph agent with conditional routing and a human-in-the-loop step: approve, revise with feedback, or reject.',
+      'Two custom MCP servers: one reads the CV, matches skills and saves files; one searches the web for free courses.',
+      'Grounding check: a second LLM call flags claims the CV does not support, marked right inside the letter.',
+      'FastAPI backend streams each step live to a Next.js app, with PDF downloads, Langfuse tracing and 19 offline tests.',
+      'Deployed: agent backend on Microsoft Azure App Service, website on Vercel, CI/CD with GitHub Actions.',
+    ],
+    stack: ['LangGraph', 'LangChain', 'MCP', 'Gemini', 'Ollama', 'Pydantic', 'FastAPI', 'Next.js', 'TypeScript', 'Langfuse', 'Azure', 'Vercel', 'SQLite'],
+    metrics: [
+      { value: '11', label: 'agent steps' },
+      { value: '2', label: 'custom MCP servers' },
+      { value: '19', label: 'offline tests' },
+    ],
+    repo: 'https://github.com/kaveeshaDivyanjalee/job-application-agent',
+    live: 'https://job-application-agent-delta.vercel.app',
+  },
   {
     id: 'rag',
     title: 'RAG GitHub Repository Error Analyzer',
@@ -155,23 +178,23 @@ export const projects: Project[] = [
 export const skills: { group: string; items: string[] }[] = [
   {
     group: 'AI engineering',
-    items: ['LangChain', 'RAG pipelines', 'FAISS', 'Hugging Face', 'Groq / LLaMA', 'n8n AI agents', 'Multi-agent systems'],
+    items: ['LangGraph', 'LangChain', 'MCP servers', 'Human-in-the-loop agents', 'Langfuse', 'Gemini', 'Ollama', 'RAG pipelines', 'FAISS', 'Hugging Face', 'Groq / LLaMA', 'n8n AI agents', 'Multi-agent systems'],
   },
   {
     group: 'Machine learning & data science',
     items: ['scikit-learn', 'Pandas', 'NumPy', 'Matplotlib', 'Feature engineering', 'Model evaluation', 'Jupyter', 'Google Colab'],
   },
   { group: 'Statistics', items: ['R', 'RStudio', 'caret', 'Hypothesis testing', 'Cross-validation'] },
-  { group: 'Apps & APIs', items: ['Streamlit', 'Flask', 'FastAPI', 'React', 'Spring Boot', 'REST APIs', 'Postman'] },
+  { group: 'Apps & APIs', items: ['FastAPI', 'Next.js', 'React', 'TypeScript', 'Tailwind CSS', 'Streamlit', 'Flask', 'Spring Boot', 'REST APIs', 'Postman'] },
   {
     group: 'Data & ops',
-    items: ['SQL Server', 'MongoDB', 'Power BI', 'ETL', 'Git', 'GitHub Actions', 'Linux / SSH'],
+    items: ['Microsoft Azure', 'Vercel', 'SQLite', 'pytest', 'SQL Server', 'MongoDB', 'Power BI', 'ETL', 'Git', 'GitHub Actions', 'Linux / SSH'],
   },
   { group: 'Languages', items: ['Python', 'R', 'Java', 'JavaScript', 'SQL', 'HTML / CSS'] },
 ]
 
 export const exploring = [
-  { area: 'Agentic AI', detail: 'tool calling, LangGraph, multi-agent orchestration' },
+  { area: 'Agentic AI', detail: 'multi-agent orchestration, agent evaluation' },
   { area: 'LLMs & RAG', detail: 'advanced retrieval, LLM evaluation, fine-tuning' },
   { area: 'LLMOps / MLOps', detail: 'Docker, FastAPI services, CI/CD for AI apps' },
   { area: 'Cloud', detail: 'deploying AI apps to managed cloud platforms' },

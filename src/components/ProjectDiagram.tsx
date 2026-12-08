@@ -110,6 +110,40 @@ function Defs({ uid }: { uid: string }) {
 
 /* ---------------- diagrams ---------------- */
 
+function JobAgent({ uid }: { uid: string }) {
+  // Row 1: advert + CV → skill gaps → draft letter   Row 2: PDF ← you review ← fact check
+  // "revise" loops from the review back up to the draft
+  const w = 88
+  const xs = [4, 136, 268]
+  const r1 = 14
+  const r2 = 116
+  const mid1 = r1 + NODE_H / 2
+  const mid2 = r2 + NODE_H / 2
+  return (
+    <>
+      <Node x={xs[0]} y={r1} w={w} text="Advert + CV" sub="MCP read_cv" />
+      <Node x={xs[1]} y={r1} w={w} text="Skill gaps" sub="MCP + search" />
+      <Node x={xs[2]} y={r1} w={w} text="Draft letter" sub="Gemini" accent />
+      <Edge uid={uid} from={{ x: xs[0] + w, y: mid1 }} to={{ x: xs[1] - GAP, y: mid1 }} />
+      <Edge uid={uid} from={{ x: xs[1] + w, y: mid1 }} to={{ x: xs[2] - GAP, y: mid1 }} />
+      <Edge uid={uid} accent dir="v" from={{ x: xs[2] + w / 2 + 14, y: r1 + NODE_H }} to={{ x: xs[2] + w / 2 + 14, y: r2 - GAP }} />
+
+      <Node x={xs[2]} y={r2} w={w} text="Fact check" sub="claims vs CV" accent />
+      <Node x={xs[1]} y={r2} w={w} text="You review" sub="interrupt()" accent />
+      <Node x={xs[0]} y={r2} w={w} text="PDF letter" sub="approved" />
+      <Edge uid={uid} accent from={{ x: xs[2], y: mid2 }} to={{ x: xs[1] + w + GAP, y: mid2 }} />
+      <Edge uid={uid} from={{ x: xs[1], y: mid2 }} to={{ x: xs[0] + w + GAP, y: mid2 }} />
+
+      {/* revise loop: review → back to the draft */}
+      <Edge uid={uid} dir="v" from={{ x: xs[1] + w / 2 + 20, y: r2 }} to={{ x: xs[2] + 22, y: r1 + NODE_H + GAP }} />
+      <text x={xs[1] + w / 2 + 14} y={r2 - 10} textAnchor="end" className="fill-[var(--graphite)] text-[9.5px]" fontWeight={700}>
+        revise
+      </text>
+      <Caption>Nothing is saved until a person approves</Caption>
+    </>
+  )
+}
+
 function Rag({ uid }: { uid: string }) {
   // Row 1: repo → chunks → embeddings   Row 2: report ← LLaMA ← FAISS
   // narrower nodes + wide (46px) gaps so the "top-k" label fits between FAISS and LLaMA
@@ -275,6 +309,7 @@ function Fifa() {
 }
 
 const DESCRIPTIONS: Record<Project['id'], string> = {
+  jobagent: 'Diagram: the agent reads the job advert and CV through an MCP server, finds skill gaps, drafts a letter with Gemini and fact-checks it against the CV; a person reviews it, can send it back for revision, and only an approved letter becomes a PDF.',
   rag: 'Diagram: a GitHub repo is split into chunks, embedded locally, stored in FAISS; the top matching chunks go to LLaMA 3.3 on Groq, which writes the report.',
   churn: 'Diagram: customer features go into a tuned Random Forest, which sorts customers into high, medium and low churn risk.',
   fraud: 'Diagram: a transaction is scored by Isolation Forest, Random Forest and Logistic Regression, which together produce a fraud decision.',
@@ -287,6 +322,7 @@ export default function ProjectDiagram({ id }: { id: Project['id'] }) {
   return (
     <svg viewBox={`0 0 ${W} ${H}`} className="h-auto w-full font-sans" role="img" aria-label={DESCRIPTIONS[id]}>
       <Defs uid={uid} />
+      {id === 'jobagent' && <JobAgent uid={uid} />}
       {id === 'rag' && <Rag uid={uid} />}
       {id === 'churn' && <Churn uid={uid} />}
       {id === 'fraud' && <Fraud uid={uid} />}
