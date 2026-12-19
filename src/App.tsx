@@ -367,7 +367,7 @@ function Marquee() {
 /* Work                                                                */
 /* ------------------------------------------------------------------ */
 
-const FILTERS: ('All' | Category)[] = ['All', 'LLMs & Agents', 'Machine Learning', 'Statistics']
+const FILTERS: ('All' | Category)[] = ['All', 'LLMs & Agents', 'Machine Learning', 'Data & BI', 'Software', 'Statistics']
 
 function Work() {
   const [filter, setFilter] = useState<(typeof FILTERS)[number]>('All')

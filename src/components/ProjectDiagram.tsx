@@ -308,12 +308,124 @@ function Fifa() {
   )
 }
 
+
+function MediVoice({ uid }: { uid: string }) {
+  const w = 88
+  const xs = [4, 136, 268]
+  const r1 = 14
+  const r2 = 116
+  const mid1 = r1 + NODE_H / 2
+  const mid2 = r2 + NODE_H / 2
+  return (
+    <>
+      <Node x={xs[0]} y={r1} w={w} text="Patient speaks" sub="EN / SI / TA" />
+      <Node x={xs[1]} y={r1} w={w} text="Speech to text" sub="Whisper int8" />
+      <Node x={xs[2]} y={r1} w={w} text="Gemini agent" sub="function calling" accent />
+      <Edge uid={uid} from={{ x: xs[0] + w, y: mid1 }} to={{ x: xs[1] - GAP, y: mid1 }} />
+      <Edge uid={uid} from={{ x: xs[1] + w, y: mid1 }} to={{ x: xs[2] - GAP, y: mid1 }} />
+      <Edge uid={uid} accent dir="v" from={{ x: xs[2] + w / 2, y: r1 + NODE_H }} to={{ x: xs[2] + w / 2, y: r2 - GAP }} />
+
+      <Node x={xs[2]} y={r2} w={w} text="Booking tools" sub="SQLite" accent />
+      <Node x={xs[1]} y={r2} w={w} text="Confirm" sub="two-step" />
+      <Node x={xs[0]} y={r2} w={w} text="Voice reply" sub="own language" />
+      <Edge uid={uid} accent from={{ x: xs[2], y: mid2 }} to={{ x: xs[1] + w + GAP, y: mid2 }} />
+      <Edge uid={uid} from={{ x: xs[1], y: mid2 }} to={{ x: xs[0] + w + GAP, y: mid2 }} />
+      <text x={(xs[1] + w + xs[2]) / 2} y={mid1 - 6} textAnchor="middle" className="fill-[var(--cobalt)] text-[9.5px]" fontWeight={700}>
+        intent
+      </text>
+      <Caption>Falls back to a local Qwen3 model if the cloud fails</Caption>
+    </>
+  )
+}
+
+function Dwbi({ uid }: { uid: string }) {
+  const w = 88
+  const xs = [4, 136, 268]
+  const r1 = 14
+  const r2 = 116
+  const mid1 = r1 + NODE_H / 2
+  const mid2 = r2 + NODE_H / 2
+  return (
+    <>
+      <Node x={xs[0]} y={r1} w={w} text="3 sources" sub="CSV, SQL, Excel" />
+      <Node x={xs[1]} y={r1} w={w} text="SSIS ETL" sub="8 packages" accent />
+      <Node x={xs[2]} y={r1} w={w} text="Star schema" sub="SQL Server DW" accent />
+      <Edge uid={uid} from={{ x: xs[0] + w, y: mid1 }} to={{ x: xs[1] - GAP, y: mid1 }} />
+      <Edge uid={uid} accent from={{ x: xs[1] + w, y: mid1 }} to={{ x: xs[2] - GAP, y: mid1 }} />
+      <Edge uid={uid} accent dir="v" from={{ x: xs[2] + w / 2, y: r1 + NODE_H }} to={{ x: xs[2] + w / 2, y: r2 - GAP }} />
+
+      <Node x={xs[2]} y={r2} w={w} text="SSAS cube" sub="hierarchies" />
+      <Node x={xs[1]} y={r2} w={w} text="Excel OLAP" sub="slice, dice" />
+      <Node x={xs[0]} y={r2} w={w} text="Power BI" sub="4 reports" accent />
+      <Edge uid={uid} from={{ x: xs[2], y: mid2 }} to={{ x: xs[1] + w + GAP, y: mid2 }} />
+      <Edge uid={uid} accent from={{ x: xs[1], y: mid2 }} to={{ x: xs[0] + w + GAP, y: mid2 }} />
+      <Caption>4.6M+ rows from three data sources</Caption>
+    </>
+  )
+}
+
+function Campus({ uid }: { uid: string }) {
+  const w = 88
+  const xs = [4, 136, 268]
+  const r1 = 14
+  const r2 = 116
+  const mid1 = r1 + NODE_H / 2
+  const mid2 = r2 + NODE_H / 2
+  return (
+    <>
+      <Node x={xs[0]} y={r1} w={w} text="Student" sub="searches slots" />
+      <Node x={xs[1]} y={r1} w={w} text="Conflict check" sub="real time" accent />
+      <Node x={xs[2]} y={r1} w={w} text="Booking" sub="pending" />
+      <Edge uid={uid} from={{ x: xs[0] + w, y: mid1 }} to={{ x: xs[1] - GAP, y: mid1 }} />
+      <Edge uid={uid} accent from={{ x: xs[1] + w, y: mid1 }} to={{ x: xs[2] - GAP, y: mid1 }} />
+      <Edge uid={uid} dir="v" from={{ x: xs[2] + w / 2, y: r1 + NODE_H }} to={{ x: xs[2] + w / 2, y: r2 - GAP }} />
+
+      <Node x={xs[2]} y={r2} w={w} text="Admin" sub="approves" />
+      <Node x={xs[1]} y={r2} w={w} text="QR code" sub="per booking" />
+      <Node x={xs[0]} y={r2} w={w} text="Check-in" sub="staff PIN" accent />
+      <Edge uid={uid} from={{ x: xs[2], y: mid2 }} to={{ x: xs[1] + w + GAP, y: mid2 }} />
+      <Edge uid={uid} accent from={{ x: xs[1], y: mid2 }} to={{ x: xs[0] + w + GAP, y: mid2 }} />
+      <Caption>Students cannot check themselves in</Caption>
+    </>
+  )
+}
+
+function Recommender({ uid }: { uid: string }) {
+  const w = 88
+  const xs = [4, 136, 268]
+  const r1 = 14
+  const r2 = 116
+  const mid1 = r1 + NODE_H / 2
+  const mid2 = r2 + NODE_H / 2
+  return (
+    <>
+      <Node x={xs[0]} y={r1} w={w} text="Amazon ratings" sub="Electronics" />
+      <Node x={xs[1]} y={r1} w={w} text="SVD model" sub="matrix factor." accent />
+      <Node x={xs[2]} y={r1} w={w} text="Top-N picks" sub="per user" />
+      <Edge uid={uid} from={{ x: xs[0] + w, y: mid1 }} to={{ x: xs[1] - GAP, y: mid1 }} />
+      <Edge uid={uid} accent from={{ x: xs[1] + w, y: mid1 }} to={{ x: xs[2] - GAP, y: mid1 }} />
+      <Edge uid={uid} accent dir="v" from={{ x: xs[2] + w / 2, y: r1 + NODE_H }} to={{ x: xs[2] + w / 2, y: r2 - GAP }} />
+
+      <Node x={xs[2]} y={r2} w={w} text="Gradio app" sub="login + images" />
+      <Node x={xs[1]} y={r2} w={w} text="Like / dislike" sub="feedback" accent />
+      <Node x={xs[0]} y={r2} w={w} text="SQLite" sub="users + feedback" />
+      <Edge uid={uid} accent from={{ x: xs[2], y: mid2 }} to={{ x: xs[1] + w + GAP, y: mid2 }} />
+      <Edge uid={uid} from={{ x: xs[1], y: mid2 }} to={{ x: xs[0] + w + GAP, y: mid2 }} />
+      <Caption>Collaborative filtering, evaluated with RMSE</Caption>
+    </>
+  )
+}
+
 const DESCRIPTIONS: Record<Project['id'], string> = {
   jobagent: 'Diagram: the agent reads the job advert and CV through an MCP server, finds skill gaps, drafts a letter with Gemini and fact-checks it against the CV; a person reviews it, can send it back for revision, and only an approved letter becomes a PDF.',
   rag: 'Diagram: a GitHub repo is split into chunks, embedded locally, stored in FAISS; the top matching chunks go to LLaMA 3.3 on Groq, which writes the report.',
   churn: 'Diagram: customer features go into a tuned Random Forest, which sorts customers into high, medium and low churn risk.',
   fraud: 'Diagram: a transaction is scored by Isolation Forest, Random Forest and Logistic Regression, which together produce a fraud decision.',
   budget: 'Diagram: the user talks to three agents, a data collector, a chart agent and an insight agent, which share data.',
+  medivoice: 'Diagram: a patient speaks in English, Sinhala or Tamil; Whisper turns speech into text; a Gemini agent picks the intent and calls booking tools on SQLite; after a two-step confirmation the agent replies by voice in the patient\'s language.',
+  dwbi: 'Diagram: data from CSV, SQL Server and Excel goes through 8 SSIS ETL packages into a star-schema warehouse, then into an SSAS cube, explored in Excel OLAP and reported in 4 Power BI reports.',
+  campus: 'Diagram: a student searches for a slot, a real-time conflict check runs, the booking waits for admin approval, an approved booking gets a QR code, and check-in needs a staff PIN.',
+  recommender: 'Diagram: Amazon Electronics ratings train an SVD model that gives top-N picks per user in a Gradio app; likes and dislikes are saved to SQLite.',
   fifa: 'Chart: after preprocessing, RMSE fell to 57 to 70 percent of the raw-data value. Paired t-test p equals 2.57 times ten to the minus ten; Hedges g 9.84.',
 }
 
@@ -328,6 +440,10 @@ export default function ProjectDiagram({ id }: { id: Project['id'] }) {
       {id === 'fraud' && <Fraud uid={uid} />}
       {id === 'budget' && <Budget uid={uid} />}
       {id === 'fifa' && <Fifa />}
+      {id === 'medivoice' && <MediVoice uid={uid} />}
+      {id === 'dwbi' && <Dwbi uid={uid} />}
+      {id === 'campus' && <Campus uid={uid} />}
+      {id === 'recommender' && <Recommender uid={uid} />}
     </svg>
   )
 }
