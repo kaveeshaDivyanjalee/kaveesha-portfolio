@@ -36,6 +36,14 @@ import portrait from './assets/kaveesha.webp'
 import avatar from './assets/kaveesha-avatar.webp'
 import { about, experience, exploring, profile, projects, skills, type Category } from './data'
 
+// Topic photos for project cards: put a file named <project id>.jpg (or .jpeg / .png / .webp)
+// in src/assets/projects/ and it appears on that card. Missing photos are simply skipped.
+const projectPhotos = import.meta.glob('./assets/projects/*.{jpg,jpeg,png,webp}', { eager: true, import: 'default' }) as Record<string, string>
+function photoFor(id: string): string | undefined {
+  const key = Object.keys(projectPhotos).find((k) => /\/([^/]+)\.(jpe?g|png|webp)$/i.exec(k)?.[1] === id)
+  return key ? projectPhotos[key] : undefined
+}
+
 type Theme = 'light' | 'dark'
 
 function useTheme(): [Theme, () => void] {
@@ -495,12 +503,22 @@ function Work() {
                       </div>
                     </div>
 
-                    <div className="dot-grid -mx-2 self-start rounded-2xl border border-rule bg-paper/70 p-3 sm:mx-0 sm:p-5 lg:sticky lg:top-28">
-                      <p className="mb-3 flex items-center gap-2 px-1 font-mono text-xs uppercase tracking-[0.14em] text-graphite sm:px-0">
-                        <span className="h-1.5 w-1.5 rounded-full bg-cobalt shadow-[0_0_10px_var(--cobalt)]" aria-hidden />
-                        How it works
-                      </p>
-                      <ProjectDiagram id={p.id} />
+                    <div className="flex flex-col gap-4 self-start lg:sticky lg:top-28">
+                      {photoFor(p.id) && (
+                        <img
+                          src={photoFor(p.id)}
+                          alt={`${p.title}: ${p.kind}`}
+                          loading="lazy"
+                          className="aspect-[16/10] w-full rounded-2xl border border-rule object-cover"
+                        />
+                      )}
+                      <div className="dot-grid -mx-2 rounded-2xl border border-rule bg-paper/70 p-3 sm:mx-0 sm:p-5">
+                        <p className="mb-3 flex items-center gap-2 px-1 font-mono text-xs uppercase tracking-[0.14em] text-graphite sm:px-0">
+                          <span className="h-1.5 w-1.5 rounded-full bg-cobalt shadow-[0_0_10px_var(--cobalt)]" aria-hidden />
+                          How it works
+                        </p>
+                        <ProjectDiagram id={p.id} />
+                      </div>
                     </div>
                   </SpotlightCard>
                 </motion.article>

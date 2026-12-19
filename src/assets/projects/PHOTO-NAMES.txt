@@ -1,0 +1,16 @@
+Put one topic photo per project in THIS folder, using exactly these file names.
+Use .jpg (or .png / .webp). Landscape photos look best (about 1600 x 1000 pixels).
+A missing photo is fine: that card just shows the diagram only.
+
+jobagent.jpg     - a person at a laptop writing a job application / CV
+medivoice.jpg    - a doctor's clinic reception desk
+rag.jpg          - computer code on a screen
+churn.jpg        - a person using a mobile phone
+fraud.jpg        - a credit card payment terminal
+recommender.jpg  - online shopping on a laptop
+dwbi.jpg         - business dashboard charts on a screen
+campus.jpg       - a university campus or lecture hall
+budget.jpg       - household budget: calculator, bills, notebook
+fifa.jpg         - a football on a pitch
+
+Download only free-to-use photos from unsplash.com or pexels.com.
