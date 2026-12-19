@@ -10,6 +10,8 @@ export const profile = {
   email: 'kaveeshadivyanjaleej4@gmail.com',
   github: 'https://github.com/kaveeshaDivyanjalee',
   linkedin: 'https://www.linkedin.com/in/kaveesha-divyanjalee-2bb7a2313/',
+  // CV file lives in public/. Replace that PDF (same name) to update it.
+  cv: '/Kaveesha-Divyanjalee-CV.pdf',
   education: {
     degree: 'BSc (Hons) in Information Technology, specializing in Data Science',
     school: 'Sri Lanka Institute of Information Technology (SLIIT)',

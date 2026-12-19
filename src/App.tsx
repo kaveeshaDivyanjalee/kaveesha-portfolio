@@ -13,6 +13,7 @@ import {
   Code,
   Copy,
   Database,
+  FileDown,
   FlaskConical,
   GraduationCap,
   Layers,
@@ -295,6 +296,14 @@ function Hero() {
               className="glass inline-flex items-center gap-2 rounded-full px-5 py-3.5 font-semibold transition-colors hover:border-cobalt/60"
             >
               <Mail size={17} aria-hidden /> Email me
+            </a>
+            <a
+              href={profile.cv}
+              target="_blank"
+              rel="noreferrer"
+              className="glass inline-flex items-center gap-2 rounded-full px-5 py-3.5 font-semibold transition-colors hover:border-cobalt/60"
+            >
+              <FileDown size={17} aria-hidden /> Download CV
             </a>
             <span className="flex gap-2">
               <a
@@ -820,6 +829,14 @@ function Contact() {
                   className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2.5 font-semibold backdrop-blur transition-colors hover:bg-white/10"
                 >
                   <GithubIcon size={17} /> GitHub
+                </a>
+                <a
+                  href={profile.cv}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/5 px-4 py-2.5 font-semibold backdrop-blur transition-colors hover:bg-white/10"
+                >
+                  <FileDown size={17} aria-hidden /> Download CV
                 </a>
               </div>
             </div>
